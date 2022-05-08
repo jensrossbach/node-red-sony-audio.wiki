@@ -5,7 +5,7 @@ Although the official [list of devices](https://developer.sony.com/develop/audio
 
 The node collection consists of two flow nodes and one configuration node. The latter is the bridge to a Sony audio device while the other two are used to control devices, to request information from devices and to be notified about changes on devices.
 
-## Details
+## Contents
 * [Configuring the connection to a device](https://github.com/jensrossbach/node-red-sony-audio/wiki/Configuration-Node)
 * [Controlling and querying a device](https://github.com/jensrossbach/node-red-sony-audio/wiki/Control-Node)
 * [Getting notified about device changes](https://github.com/jensrossbach/node-red-sony-audio/wiki/Notify-Node)

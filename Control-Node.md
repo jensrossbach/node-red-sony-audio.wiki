@@ -127,7 +127,7 @@ Retrieves a specific or all current playback mode settings on the device.
 ![Set Playback Settings](img/control_get_playbacksettings.png)
 
 ### API Call
-Instead of using one of the predefined built-in commands, you can also directly call an API on the device. This gives maximum flexibility but requires some knowledge of the Sony Audio Control API, see the [reference documentation](https://developer.sony.com/develop/audio-control-api/documentation/api-reference) for more details about the different APIs and their parameters. **Note:** Unfortunately Sony has documented only a subset of the actually existing APIs, but you can use the [getSupportsApiInfo](https://developer.sony.com/develop/audio-control-api/documentation/api-reference#_getsupportedapiinfo_v1_0) API to get a list of all APIs supported by the device.
+Instead of using one of the predefined built-in commands, you can also directly call an API on the device. This gives maximum flexibility but requires some knowledge of the Sony Audio Control API, see the [reference documentation](https://developer.sony.com/develop/audio-control-api/documentation/api-reference) for more details about the different APIs and their parameters. **Note:** Unfortunately Sony has documented only a subset of the actually existing APIs, but you can use the [getSupportedApiInfo](https://developer.sony.com/develop/audio-control-api/documentation/api-reference#_getsupportedapiinfo_v1_0) API to get a list of all APIs supported by the device.
 
 #### API
 In this field, you have to enter the API to call in the form `service`.`method`@`version`.
