@@ -32,12 +32,12 @@ For each rule, you can select the type of content to be applied:
 | [filtered data](#filtered-data) | Filters the raw data coming from the device using different criteria. |
 | [unfiltered data](#unfiltered-data) | Either the complete block of unprocessed data as it comes from the device or a specific part from it. |
 | env variable | An environment variable or a text including environment variables. |
-| string | Fixed text or text containing [placeholders](#placeholders). |
-| number | An arbitrary fixed number. |
-| boolean | A fixed boolean value (true or false). |
-| JSON | Fixed content specified in JSON format. |
+| string | Static text or text containing [templates](#templating). |
+| number | An arbitrary static number. |
+| boolean | A static boolean value (true or false). |
+| JSON | Static content specified in JSON format. |
 | expression | A [JSONata expression](#jsonata-expressions) to create dynamic content built on top of the original data coming from the device. |
-| buffer | A fixed binary buffer. |
+| buffer | A static binary buffer. |
 | timestamp | The time when the notification arrives. |
 
 ### Filtered Data
@@ -103,18 +103,18 @@ This selection allows you to access the complete raw notification data coming fr
 | version   | String | The API version number.                                                                  |
 | payload   | Object | The payload containing the parameters of the notification.                               |
 
-### Placeholders
-The string input supports embedding placeholders in the form `{{placeholder}}` to insert dynamic content into the text. The following placeholders are supported:
+### Templating
+The string input supports embedded templates to insert dynamic content into the text. The following template variables from the notification data of the device are available:
 
-| Placeholder | Description |
-|-------------|-------------|
-| `host`      | The IP address of the device. |
-| `service`   | The API service name. |
-| `method`    | The API method name. |
-| `version`   | The API version number. |
-| `payload`   | The payload containing the parameters of the notification. As this placeholder maps to an object, one of its nested properties that are convertible to string content should be referenced. |
+| Variable  | Description |
+|-----------|-------------|
+| `host`    | The IP address of the device. |
+| `service` | The API service name. |
+| `method`  | The API method name. |
+| `version` | The API version number. |
+| `payload` | The payload containing the parameters of the notification. As this variable maps to an object, one of its nested properties that are convertible to string content should be referenced. |
 
-The placeholder syntax is based on the Nunjucks templating engine and thereby very powerful. All above mentioned placeholders are in fact template variables that can be processed and transformed in various ways. For more information please refer to the [Nunjucks documentation](http://mozilla.github.io/nunjucks/templating.html).
+The template variables can be processed and transformed in various ways based on the powerful syntax of the Nunjucks templating engine. For more information please refer to the [Nunjucks documentation](http://mozilla.github.io/nunjucks/templating.html).
 
 ##### Examples
 Text containing the IP address of the device and the API of the notification:

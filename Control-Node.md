@@ -138,19 +138,19 @@ There are different possibilities how to specify the API:
 
 | Selection | Description |
 |-----------|-------------|
-| string | API specified as string, optionally containing placeholders in the form `{{placeholder}}` where _placeholder_ refers to the name of an arbitrary message property to insert the content from. The placeholder syntax is based on the Nunjucks templating engine and thereby very powerful. All properties from the input message are available as template variables, for more information please refer to the [Nunjucks documentation](http://mozilla.github.io/nunjucks/templating.html). |
+| string | API specified as string, additionally supporting templates. The syntax is based on the Nunjucks templating engine and thereby very powerful. All properties from the input message are available as template variables, for more information please refer to the [Nunjucks documentation](http://mozilla.github.io/nunjucks/templating.html). |
 | env variable | An environment variable or a string including environment variables. |
 | global. | A global context variable to take the API from. |
 | flow. | A flow context variable to take the API from. |
 | msg. | A message property to take the API from. |
 
 ##### Examples
-API specified as fixed string:
+API specified as static string:
 ```
 system.setPowerStatus@1.1
 ```
 
-API specified as string with placeholders taking service, method and version from `msg.service`, `msg.method` and `msg.version` of the input message:
+API specified as string with templates taking service, method and version from `msg.service`, `msg.method` and `msg.version` of the input message:
 ```
 {{service}}.{{method}}@{{version}}
 ```
@@ -174,7 +174,7 @@ Also here you have various possibilities how to specify the parameters:
 | msg. | A message property to take the parameters from. |
 
 ##### Examples
-Parameters for `audio.setAudioVolume@1.1` specified as fixed JSON object:
+Parameters for `audio.setAudioVolume@1.1` specified as static JSON object:
 ```javascript
 {"output": "extOutput:zone?zone=2", "volume": "12"}
 ```
@@ -196,12 +196,12 @@ For each rule, you can select the type of content to be applied:
 | [filtered data](#filtered-data) | Filters the raw data coming from the device using different criteria. |
 | [unfiltered data](#unfiltered-data) | Either the complete block of unprocessed data as it comes from the device or a specific part from it. |
 | env variable | An environment variable or a text including environment variables. |
-| string | Fixed text or text containing [placeholders](#placeholders). |
-| number | An arbitrary fixed number. |
-| boolean | A fixed boolean value (true or false). |
-| JSON | Fixed content specified in JSON format. |
+| string | Static text or text containing [templates](#templating). |
+| number | An arbitrary static number. |
+| boolean | A static boolean value (true or false). |
+| JSON | Static content specified in JSON format. |
 | expression | A [JSONata expression](#jsonata-expressions) to create dynamic content built on top of the original data coming from the device. |
-| buffer | A fixed binary buffer. |
+| buffer | A static binary buffer. |
 | timestamp | The time when the response arrives. |
 
 ### Filtered Data
@@ -276,20 +276,20 @@ This selection allows you to access the complete raw response data coming from t
 | version   | String | The API version number.                                                              |
 | payload   | Object | The payload containing the result data of the response.                              |
 
-**Note:** If the response does not contain result data (e.g., for APIs controlling the device like setPowerStatus), the payload object will be `null`. This is true also for the `payload` placeholder and JSONata expression attribute (see below).
+**Note:** If the response does not contain result data (e.g., for APIs controlling the device like setPowerStatus), the payload object will be `null`. This is true also for the `payload` template variable and JSONata expression attribute (see below).
 
-### Placeholders
-The string input supports embedding placeholders in the form `{{placeholder}}` to insert dynamic content into the text. The following placeholders are supported:
+### Templating
+The string input supports embedded templates to insert dynamic content into the text. The following template variables from the response data of the device are available:
 
-| Placeholder | Description |
-|-------------|-------------|
-| `host`      | The IP address of the device. |
-| `service`   | The API service name. |
-| `method`    | The API method name. |
-| `version`   | The API version number. |
-| `payload`   | The payload containing the result data of the response. As this placeholder maps to an object, one of its nested properties that are convertible to string content should be referenced. |
+| Variable  | Description |
+|-----------|-------------|
+| `host`    | The IP address of the device. |
+| `service` | The API service name. |
+| `method`  | The API method name. |
+| `version` | The API version number. |
+| `payload` | The payload containing the result data of the response. As this variable maps to an object, one of its nested properties that are convertible to string content should be referenced. |
 
-The placeholder syntax is based on the Nunjucks templating engine and thereby very powerful. All above mentioned placeholders are in fact template variables that can be processed and transformed in various ways. For more information please refer to the [Nunjucks documentation](http://mozilla.github.io/nunjucks/templating.html).
+The template variables can be processed and transformed in various ways based on the powerful syntax of the Nunjucks templating engine. For more information please refer to the [Nunjucks documentation](http://mozilla.github.io/nunjucks/templating.html).
 
 ##### Examples
 Text containing the IP address of the device and the API of the response:
