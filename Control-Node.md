@@ -34,7 +34,7 @@ The node has the following predefined control commands built-in. Depending on th
 Switches on power of the device.
 
 #### Power OFF
-Switches off power of the device (depending on the device, this means either turning off power completely or going into standby mode).
+Switches off power of the device (depending on the device and its configuration, this means either turning off power completely or going into standby mode).
 
 #### Standby
 Transitions the device into standby mode (not supported by all devices).
