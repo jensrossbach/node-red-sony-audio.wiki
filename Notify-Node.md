@@ -135,6 +135,15 @@ Example result:
 The new volume is 14.
 ```
 
+Text containing the volume as percentage value of a notification for the _notifyVolumeInformation_ API:
+```
+The new volume is {{(payload.volume/payload.maxVolume*100)|round}}%.
+```
+Example result:
+```
+The new volume is 28%.
+```
+
 ### JSONata Expressions
 With JSONata expressions, you can dynamically process the raw notification data from the device and transform it into an arbitrary form as you need it. This allows you to kind of create your own filters for the notification data. The expressions have access to the following attributes from the original data:
 

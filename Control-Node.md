@@ -310,6 +310,15 @@ Example result:
 The current volume is 14.
 ```
 
+Text containing the volume as percentage value for the first zone (or the only output if zones are not supported by the device) of a response to the _getVolumeInformation_ API:
+```
+The current volume is {{(payload[0].volume/payload[0].maxVolume*100)|round}}%.
+```
+Example result:
+```
+The current volume is 28%.
+```
+
 ### JSONata Expressions
 With JSONata expressions, you can dynamically process the raw response data from the device and transform it into an arbitrary form as you need it. This allows you to create your own custom filters for the response data. The expressions have access to the following attributes from the original data:
 
